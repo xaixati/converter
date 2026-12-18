@@ -8,16 +8,9 @@ pipeline {
     }
 
     stages {
-        stage('Verify Docker Image') {
-            steps {
-                echo "Проверка наличия образа: ${FULL_IMAGE}"
-                bat "docker image inspect ${FULL_IMAGE} > nul || exit 1"
-            }
-        }
-
         stage('Run Tests') {
             steps {
-                echo "Запуск тестов в контейнере..."
+                echo "Запуск тестов в контейнере: ${FULL_IMAGE}"
                 bat """
                     docker run --rm ^
                         -e DJANGO_SETTINGS_MODULE=config.settings ^
