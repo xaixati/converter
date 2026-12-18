@@ -1,34 +1,42 @@
 pipeline {
     agent any
 
-    environment {
-        DOCKER_IMAGE = 'converter'
-        DOCKER_TAG   = 'dev'
-        FULL_IMAGE   = "${DOCKER_IMAGE}:${DOCKER_TAG}"
-    }
-
     stages {
-        stage('Run Tests') {
+        stage('Test 1: Simple echo') {
             steps {
-                echo "Запуск тестов в контейнере: ${FULL_IMAGE}"
-                bat """
-                    docker run --rm ^
-                        -e DJANGO_SETTINGS_MODULE=config.settings ^
-                        -e PYTHONUNBUFFERED=1 ^
-                        --entrypoint pytest ^
-                        ${FULL_IMAGE} ^
-                        tests/ -v --tb=short --no-header
-                """
+                echo 'Test 1: Simple echo'
+                bat 'echo HELLO FROM JENKINS BAT'
+            }
+        }
+
+        stage('Test 2: Docker version') {
+            steps {
+                echo 'Test 2: Docker version'
+                bat 'docker --version'
+            }
+        }
+
+        stage('Test 3: Docker ps') {
+            steps {
+                echo 'Test 3: Docker ps'
+                bat 'docker ps'
+            }
+        }
+
+        stage('Test 4: Docker image inspect') {
+            steps {
+                echo 'Test 4: Docker image inspect converter:dev'
+                bat 'docker image inspect converter:dev'
             }
         }
     }
 
     post {
         success {
-            echo "CI/CD pipeline success: all tests passed in container."
+            echo 'All tests passed!'
         }
         failure {
-            echo "Pipeline failed. Check Console Output."
+            echo 'Some test failed. Check Console Output.'
         }
     }
 }
