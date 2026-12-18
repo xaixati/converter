@@ -1,0 +1,61 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ===== Виртуальное окружение =====
+venv/
+.venv/
+env/
+ENV/
+
+# ===== Django =====
+*.log
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# ===== Тесты и покрытие =====
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ===== ОС =====
+.DS_Store
+Thumbs.db
+
+# ===== Секреты =====
+.env
+.env.local
+
+# ===== Данные проекта =====
+# Не коммитим аудиофайлы — они бинарные и большие
+data/input/*.mp3
+data/input/*.ogg
+data/input/*.wav
+data/output/*
+!data/input/.gitkeep
+!data/output/.gitkeep
+
+# ===== Вспомогательные файлы =====
+project_context*.md
+collect_files.py
+collect_names.py
+check.py
+smoke_test.py
