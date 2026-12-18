@@ -15,10 +15,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 # --no-install-recommends для экономии места, по идее рекомендации и не нужны нам
 # rm -rf /var/lib/apt/lists/* — очистка кэша apt после установки
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends ffmpeg && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+# ===== ВРЕМЕННО ОТКЛЮЧЕНО ДЛЯ ТЕСТА =====
+# RUN apt-get update && \
+#     apt-get install -y --no-install-recommends ffmpeg && \
+#     apt-get clean && \
+#     rm -rf /var/lib/apt/lists/*
 
 # Все относительные пути в контейнере будут от /app
 WORKDIR /app
