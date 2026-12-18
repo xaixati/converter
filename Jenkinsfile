@@ -11,7 +11,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo "Сборка образа: ${FULL_IMAGE}"
-                bat "docker build -f Dockerfile -t ${FULL_IMAGE} ."
+                        bat "docker build --progress=plain -f Dockerfile -t ${FULL_IMAGE} ."
             }
         }
 
