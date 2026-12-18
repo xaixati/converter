@@ -3,22 +3,15 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = 'converter'
-        DOCKER_TAG   = 'dev'
-        FULL_IMAGE   = "${DOCKER_IMAGE}:${DOCKER_TAG}"
+        DOCKER_TAG = 'dev'
+        FULL_IMAGE = "${DOCKER_IMAGE}:${DOCKER_TAG}"
     }
 
     stages {
         stage('Run Tests') {
             steps {
-                echo "Запуск тестов в контейнере: ${FULL_IMAGE}"
-                powershell """
-                    docker run --rm `
-                        -e DJANGO_SETTINGS_MODULE=config.settings `
-                        -e PYTHONUNBUFFERED=1 `
-                        --entrypoint pytest `
-                        ${env.FULL_IMAGE} `
-                        tests/ -v --tb=short --no-header
-                """
+                echo "Running tests in container: ${FULL_IMAGE}"
+                bat "docker run --rm -e DJANGO_SETTINGS_MODULE=config.settings -e PYTHONUNBUFFERED=1 --entrypoint pytest ${FULL_IMAGE} tests/ -v --tb=short --no-header"
             }
         }
     }
